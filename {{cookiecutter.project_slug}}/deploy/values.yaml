@@ -1,0 +1,23 @@
+replicaCount: 2
+
+image:
+  repository: your-registry.example.com/{{ cookiecutter.project_slug }}
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: {{ cookiecutter.port }}
+
+# Source the API token from a Secret / vault in real clusters, never plaintext here.
+auth:
+  apiTokenSecretName: {{ cookiecutter.project_slug }}-secrets
+  apiTokenSecretKey: API_TOKEN
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: "1"
+    memory: 128Mi

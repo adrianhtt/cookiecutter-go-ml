@@ -1,0 +1,9 @@
+{
+  "project_name": "ML Service",
+  "project_slug": "{{ cookiecutter.project_name.lower().replace(' ', '-').replace('_', '-') }}",
+  "author_name": "Your Name",
+  "description": "A production-ready ML model-serving API built with Go and Fiber.",
+  "go_version": "1.22",
+  "port": "8080",
+  "_copy_without_render": ["deploy/templates/*"]
+}
